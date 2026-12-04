@@ -19,9 +19,9 @@ import java.util.Locale
 /**
  * 芬兰语朗读。
  *
- * 1. 系统 TextToSpeech，强制绑定 Locale("fi", "FI")，语速 0.88。默认引擎没有芬兰语时，会逐个试手机上装的其它引擎。
- * 2. 内置录音 assets/fi/<sha1>.ogg（tools/make_voice.py 用 Piper 芬兰语生成）。系统没有芬兰语语音时自动改用它，
- *    所以没装语音包的手机（比如很多国行小米）也能听到每个单词。
+ * 1. 内置神经语音录音 assets/fi/<sha1>.ogg（tools/make_voice.py 用微软神经芬兰语 fi-FI-NooraNeural 生成），
+ *    发音自然清晰、完全离线，默认优先使用。
+ * 2. 系统 TextToSpeech（Locale("fi", "FI")，语速 0.88），家长也可以在语音设置里切换回系统语音。
  *
  * 状态 [status] 是 Compose 状态，界面右上角据此显示提示。
  */
@@ -46,8 +46,8 @@ class FinnishTtsManager(context: Context) {
     var engineName by mutableStateOf<String?>(null)
         private set
 
-    /** 家长可以选择：即使系统有芬兰语，也优先用内置录音 */
-    var preferClips by mutableStateOf(prefs.getBoolean("preferClips", false))
+    /** 默认优先使用内置神经语音录音（比系统离线 TTS 更自然清晰）；家长也可以关闭以改用系统语音 */
+    var preferClips by mutableStateOf(prefs.getBoolean("preferClips", true))
         private set
 
     private val clips: Set<String> =

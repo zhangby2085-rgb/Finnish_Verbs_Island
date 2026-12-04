@@ -209,7 +209,7 @@ class ProgressStore(context: Context) {
 
     fun reset() {
         val keepAvatar = avatar
-        val keepVoice = sp.getBoolean("preferClips", false)
+        val keepVoice = sp.getBoolean("preferClips", true)
         sp.edit().clear().putInt("avatar", keepAvatar).putBoolean("preferClips", keepVoice).apply()
         totalStars = 0
         bestStreak = 0
@@ -583,10 +583,11 @@ fun VoiceChip(tts: FinnishTtsManager, compact: Boolean, onClick: () -> Unit) {
     val s = tts.status
     val missing = s == FinnishTtsManager.Status.MISSING_VOICE || s == FinnishTtsManager.Status.NO_ENGINE
     val (label, bg, fg) = when {
+        tts.hasClips && tts.preferClips && compact -> Triple("✓", C.LeafSoft, C.Leaf)
+        tts.hasClips && tts.preferClips -> Triple("芬兰语 ✓", C.LeafSoft, C.Leaf)
         s == FinnishTtsManager.Status.CHECKING -> Triple("检查语音…", C.Muted, C.InkSoft)
         missing && compact -> Triple("语音?", C.Apricot, C.ApricotInk)
         missing -> Triple("开启芬兰语语音", C.Apricot, C.ApricotInk)
-        tts.preferClips -> Triple("内置语音", C.LeafSoft, C.Leaf)
         compact -> Triple("✓", C.LeafSoft, C.Leaf)
         else -> Triple("芬兰语 ✓", C.LeafSoft, C.Leaf)
     }
@@ -1835,7 +1836,7 @@ fun SettingsDialog(store: ProgressStore, tts: FinnishTtsManager, onVoice: () -> 
                     modifier = Modifier.fillMaxWidth(),
                 ) { Text(if (confirmReset) "再点一次：确认清空星星和成绩" else "重置学习进度", color = C.ApricotInk) }
                 Text(
-                    "版本 1.0 · 5 关 · 65 个动词 · 内置芬兰语录音 ${tts.clipCount} 条\n" +
+                    "版本 1.1 · 5 关 · 65 个动词 · 内置芬兰语录音 ${tts.clipCount} 条\n" +
                         "补充词（为凑满 65 个）：kerätä、pudota、häiritä",
                     fontSize = 12.sp, color = C.InkSoft, lineHeight = 17.sp,
                 )

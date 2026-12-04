@@ -50,7 +50,7 @@ docs/
   youtube/                YouTube 封面图 thumbnail.png 和说明文字（标题、简介、章节时间）
 tools/
   prepare_images.py       design/images → app 里的 WebP 图片和启动图标
-  make_voice.py           用 Piper fi_FI-harri-medium 生成全部芬兰语录音
+  make_voice.py           用微软神经语音 fi-FI-NooraNeural（Edge TTS）生成全部芬兰语录音
   demo/                   演示视频：record_demo.py 录屏，make_video.py 剪辑
     data/                 每段录屏的点按时间线、App 朗读日志（speak.log）、章节时间
     narration/            中文旁白的语音缓存（Edge TTS）
@@ -81,7 +81,7 @@ family.keyPassword=...
 改了 `VerbData.kt` 里的词以后，先重新生成录音：
 
 ```powershell
-..\..\.devenv\Scripts\python.exe tools\make_voice.py --voice ..\..\.voices\piper
+..\..\.devenv\Scripts\python.exe tools\make_voice.py
 ```
 
 改了 `design/images` 里的图片以后：

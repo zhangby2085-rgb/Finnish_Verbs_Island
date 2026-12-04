@@ -5,8 +5,8 @@ Input : ../演示视频/_raw/<scene>.mp4 (screen recordings, kept outside git)
 Output: ../演示视频/芬兰语动词闯关岛_演示.mp4; docs/youtube/thumbnail.png; the chapter list in docs/youtube/YouTube说明.txt
 
 Layout: the phone recording sits in a phone frame on the left; the right side shows the chapter title and
-Chinese + English captions; a chapter bar runs along the bottom. Audio = the app's own Finnish clips (Piper voice,
-placed where the app spoke them) over soft synthesised background music.
+Chinese + English captions; a chapter bar runs along the bottom. Audio = the app's own Finnish clips
+(Microsoft Neural fi-FI-NooraNeural, placed where the app spoke them) over soft synthesised background music.
 
 Run: Game/.devenv/Scripts/python.exe tools/demo/make_video.py
 """

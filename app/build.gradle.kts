@@ -23,8 +23,8 @@ android {
         applicationId = "com.finnishkids.verbisland"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // The same key as the other family apps, so later versions install over this one (settings: see top of file).

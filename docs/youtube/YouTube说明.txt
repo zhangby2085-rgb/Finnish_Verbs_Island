@@ -23,10 +23,10 @@ Finnish Verb Island – an Android app that teaches Finnish verb conjugation to 
 1:12 第 2 关：规则动词
 1:33 第 3 关：KPT 辅音变软
 2:07 第 4 关：吃喝与校园日常
-2:36 第 5 关：否定句
-3:01 动词词卡本
-3:39 芬兰语朗读（没有芬兰语语音的手机也能听）
-3:55 结尾
+2:35 第 5 关：否定句
+3:00 动词词卡本
+3:38 芬兰语朗读（没有芬兰语语音的手机也能听）
+3:53 结尾
 
 技术：Kotlin + Jetpack Compose（Material 3），单 Activity，全离线。芬兰语录音用 Piper 语音（fi_FI-harri-medium）生成，手机装了芬兰语系统语音时也可以用系统 TTS。
 视频里的中文旁白用语音合成制作，背景音乐是程序合成的原创小曲。
